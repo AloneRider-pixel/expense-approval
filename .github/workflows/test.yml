@@ -24,4 +24,4 @@ jobs:
         run: |
           set -o pipefail
           dotnet test --no-build --configuration Release --logger "console;verbosity=normal" 2>&1 | tee /tmp/dotnet-test.log
-          python3 scripts/verify-test-count.py /tmp/dotnet-test.log
+          python3 scripts/verify-test-count.py /tmp/dotnet-test.log | tee -a "$GITHUB_STEP_SUMMARY"
